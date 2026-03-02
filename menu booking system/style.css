@@ -1,0 +1,181 @@
+:root { 
+    --primary: #e4002b; 
+    --dark: #202124; 
+    --light: #ffffff; 
+}
+
+body { 
+    font-family: 'Segoe UI', sans-serif; 
+    margin: 0; 
+    scroll-behavior: smooth; 
+    background: #f4f4f4; 
+}
+
+header { 
+    background: var(--light); 
+    padding: 30px 0; 
+    text-align: center; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+}
+
+.logo { 
+    font-size: 2.8rem; 
+    font-weight: 900; 
+    color: var(--primary); 
+    letter-spacing: 3px; 
+}
+
+.hero { 
+    height: 40vh; 
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('foodie1.png');
+    background-size: cover; 
+    background-position: center; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    text-align: center; 
+    color: white;
+}
+
+.hero h1 { font-size: 3.5rem; margin: 0; }
+
+main { 
+    display: grid; 
+    grid-template-columns: 3fr 1fr; 
+    padding: 40px 5%; 
+    gap: 30px; 
+}
+
+.menu-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+    gap: 20px; 
+}
+
+.card { 
+    background: white; 
+    border-radius: 12px; 
+    overflow: hidden; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+}
+
+.card img { 
+    width: 100%; 
+    height: 160px; 
+    object-fit: cover; 
+}
+
+.card-info { padding: 15px; text-align: center; }
+.card h4 { margin: 10px 0 5px; }
+.card p { color: var(--primary); font-weight: bold; margin-bottom: 15px; }
+
+.card button { 
+    background: var(--primary); 
+    color: white; 
+    border: none; 
+    width: 100%; 
+    padding: 12px; 
+    cursor: pointer; 
+    border-radius: 8px; 
+    font-weight: bold; 
+    transition: 0.3s;
+}
+
+.card button:hover { opacity: 0.8; }
+
+.cart-section { 
+    background: white; 
+    padding: 25px; 
+    border-radius: 12px; 
+    position: sticky; 
+    top: 20px; 
+    height: fit-content; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+}
+
+#cart-items { list-style: none; padding: 0; }
+#cart-items li { 
+    padding: 10px 0; 
+    border-bottom: 1px solid #eee; 
+    display: flex; 
+    justify-content: space-between; 
+    font-size: 0.9rem; 
+}
+
+.cart-total { 
+    font-size: 1.2rem; 
+    font-weight: bold; 
+    margin: 20px 0; 
+    border-top: 2px solid var(--primary); 
+    padding-top: 10px; 
+}
+
+.checkout-btn { 
+    background: #28a745; 
+    color: white; 
+    border: none; 
+    width: 100%; 
+    padding: 15px; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    font-size: 1.1rem; 
+    font-weight: bold; 
+}
+
+/* Modal Styles */
+.modal { 
+    display: none; 
+    position: fixed; 
+    z-index: 2000; 
+    left: 0; 
+    top: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: rgba(0,0,0,0.8); 
+    align-items: center; 
+    justify-content: center; 
+}
+
+.modal-content { 
+    background: white; 
+    padding: 40px; 
+    border-radius: 15px; 
+    width: 90%; 
+    max-width: 350px; 
+    text-align: center; 
+}
+
+.modal-content input { 
+    width: 100%; 
+    padding: 12px; 
+    margin-bottom: 15px; 
+    border: 1px solid #ddd; 
+    border-radius: 8px; 
+    box-sizing: border-box;
+}
+
+.cta-btn { 
+    background: var(--primary); 
+    color: white; 
+    padding: 12px 25px; 
+    border-radius: 50px; 
+    font-weight: bold; 
+    border: none; 
+    cursor: pointer; 
+    width: 100%;
+}
+
+.payment-options { text-align: left; margin: 20px 0; }
+.cancel-btn { 
+    background: none; 
+    color: #666; 
+    border: none; 
+    padding: 10px; 
+    cursor: pointer; 
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    main { grid-template-columns: 1fr; }
+    .cart-section { position: static; margin-top: 20px; }
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KITCHENS | Premium Food Delivery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">KITCHENS</div>
+</header>
+
+<section class="hero">
+    <h1>Deliciousness Delivered.</h1>
+</section>
+
+<main>
+    <!-- Menu Section -->
+    <div class="menu-grid" id="menu-grid">
+        <!-- JS will inject 12 items here -->
+    </div>
+
+    <!-- Cart Sidebar -->
+    <aside class="cart-section">
+        <h3>Your Bucket</h3>
+        <ul id="cart-items">
+            <!-- Items appear here -->
+        </ul>
+        <div class="cart-total">
+            Total: $<span id="total-price">0.00</span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">Checkout Now</button>
+    </aside>
+</main>
+
+<!-- Step 1: Customer Info Modal -->
+<div id="info-modal" class="modal">
+    <div class="modal-content">
+        <h2>Order Details</h2>
+        <input type="text" id="cust-name" placeholder="Full Name" required>
+        <input type="tel" id="cust-phone" placeholder="Mobile Number" required>
+        <button onclick="showPaymentModal()" class="cta-btn">Continue to Payment</button>
+        <button onclick="closeModals()" class="cancel-btn">Cancel</button>
+    </div>
+</div>
+
+<!-- Step 2: Payment Modal -->
+<div id="payment-modal" class="modal">
+    <div class="modal-content">
+        <h2>Select Payment Method</h2>
+        <div class="payment-options">
+            <label><input type="radio" name="pay" value="COD" checked> Cash on Delivery</label><br>
+            <label><input type="radio" name="pay" value="UPI"> UPI / QR Scan</label><br>
+            <label><input type="radio" name="pay" value="Card"> Credit/Debit Card</label><br>
+            <label><input type="radio" name="pay" value="Net"> Net Banking</label><br>
+            <label><input type="radio" name="pay" value="Wallet"> Digital Wallet</label>
+        </div>
+        <button onclick="processPayment()" class="cta-btn">Pay Now</button>
+    </div>
+</div>
+
+<!-- Step 3: Success Modal -->
+<div id="success-modal" class="modal">
+    <div class="modal-content">
+        <div style="font-size: 50px;">✅</div>
+        <h2>Order Successful!</h2>
+        <p id="summary-text"></p>
+        <button onclick="closeModals()" class="cta-btn">Back to Menu</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
